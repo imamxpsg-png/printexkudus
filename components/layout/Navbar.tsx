@@ -21,7 +21,6 @@ export default function Navbar() {
           <span>Printex Kudus</span>
         </Link>
 
-        {/* Navigasi Desktop */}
         <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
           <Link
             href="/"
@@ -30,10 +29,10 @@ export default function Navbar() {
             Beranda
           </Link>
           <Link
-            href="/layanan"
-            className={pathname?.startsWith('/layanan') ? 'text-neutral-950 font-semibold' : 'text-neutral-600 hover:text-neutral-950'}
+            href="/tentang"
+            className={pathname?.startsWith('/tentang') ? 'text-neutral-950 font-semibold' : 'text-neutral-600 hover:text-neutral-950'}
           >
-            Layanan
+            Tentang
           </Link>
           <Link
             href="/produk"
@@ -42,13 +41,18 @@ export default function Navbar() {
             Produk
           </Link>
           <Link
+            href="/layanan"
+            className={pathname?.startsWith('/layanan') ? 'text-neutral-950 font-semibold' : 'text-neutral-600 hover:text-neutral-950'}
+          >
+            Layanan
+          </Link>
+          <Link
             href="/aktivitas"
             className={pathname?.startsWith('/aktivitas') ? 'text-neutral-950 font-semibold' : 'text-neutral-600 hover:text-neutral-950'}
           >
             Aktivitas
           </Link>
 
-          {/* Dropdown Info di sebelah Aktivitas */}
           <div
             className="relative"
             onMouseEnter={() => setInfoOpen(true)}
@@ -94,15 +98,8 @@ export default function Navbar() {
           >
             Proses
           </Link>
-          <Link
-            href="/tentang"
-            className={pathname?.startsWith('/tentang') ? 'text-neutral-950 font-semibold' : 'text-neutral-600 hover:text-neutral-950'}
-          >
-            Tentang
-          </Link>
         </nav>
 
-        {/* Tombol Mobile */}
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
@@ -113,17 +110,19 @@ export default function Navbar() {
         </button>
       </div>
 
-      {/* Menu Mobile */}
       {mobileOpen && (
         <div className="md:hidden border-t border-neutral-200 bg-white px-5 py-3 space-y-2 text-sm">
           <Link href="/" onClick={() => setMobileOpen(false)} className="block py-1.5 text-neutral-700">
             Beranda
           </Link>
-          <Link href="/layanan" onClick={() => setMobileOpen(false)} className="block py-1.5 text-neutral-700">
-            Layanan
+          <Link href="/tentang" onClick={() => setMobileOpen(false)} className="block py-1.5 text-neutral-700">
+            Tentang
           </Link>
           <Link href="/produk" onClick={() => setMobileOpen(false)} className="block py-1.5 text-neutral-700">
             Produk
+          </Link>
+          <Link href="/layanan" onClick={() => setMobileOpen(false)} className="block py-1.5 text-neutral-700">
+            Layanan
           </Link>
           <Link href="/aktivitas" onClick={() => setMobileOpen(false)} className="block py-1.5 text-neutral-700">
             Aktivitas
@@ -149,9 +148,6 @@ export default function Navbar() {
 
           <Link href="/proses" onClick={() => setMobileOpen(false)} className="block py-1.5 text-neutral-700">
             Proses
-          </Link>
-          <Link href="/tentang" onClick={() => setMobileOpen(false)} className="block py-1.5 text-neutral-700">
-            Tentang
           </Link>
         </div>
       )}
