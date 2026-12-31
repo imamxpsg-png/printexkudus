@@ -1,7 +1,5 @@
 import { supabase } from '@/lib/supabase';
 
-export const dynamic = 'force-dynamic';
-
 type Announcement = {
   id: string;
   title: string;
